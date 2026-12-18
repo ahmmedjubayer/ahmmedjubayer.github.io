@@ -207,11 +207,6 @@ footer{padding:20px max(5vw,16px) 40px;background:var(--deep);color:#9ea7bc;font
       </div>
     </div>
 
-    <div class="scope" aria-hidden="true">
-      <div class="slab"><span><i class="k-a"></i>Analog in</span><span><i class="k-d"></i>Sampled, quantized</span><span><i class="k-c"></i>Clock</span></div>
-      <div class="sfig"><svg id="sc"></svg></div>
-    </div>
-
     <div class="die" role="navigation" aria-label="Design floorplan: select a block to read about it">
       <div class="floor">
         <a class="blk big c-cdac" href="#cdac"><span class="nm">12-bit split capacitor DAC</span><span class="fg">11.52<small>bit ENOB</small></span><span class="cp">55nm CMOS · 20 MS/s · TT + 8 PVT corners · no missing codes</span></a>
@@ -221,7 +216,7 @@ footer{padding:20px max(5vw,16px) 40px;background:var(--deep);color:#9ea7bc;font
         <a class="blk row3 c-cp" href="#chargepump"><span class="nm">Dickson charge pump</span><span class="fg">4.07<small>V from 1.8 V</small></span><span class="cp">70.27% efficiency</span></a>
         <a class="blk row3 c-ldo" href="#blocks"><span class="nm">LDO, bandgap, op-amps</span><span class="fg">9.8<small>mV drift</small></span><span class="cp">BGR, −40 to 125 °C</span></a>
         <a class="blk row3 c-clk" href="#clock"><span class="nm">Clock-tree verification</span><span class="fg">MC<small>skew · DCD · jitter</small></span><span class="cp">UCIe clock trees, 2 projects</span></a>
-        <a class="blk row3 c-pub" href="#publications"><span class="nm">IEEE conference papers</span><span class="fg">4<small>papers</small></span><span class="cp">1 published · 2 presented · 1 in review</span></a>
+        <a class="blk row3 c-pub" href="#publications"><span class="nm">IEEE conference papers</span><span class="fg">4<small>papers</small></span><span class="cp">2 published · 1 presented · 1 in review</span></a>
       </div>
       <div class="dlabel"><span>Each block is one design. Select it to read the datasheet.</span><span>JUBAYER_TOP · rev 2026.12</span></div>
     </div>
@@ -388,12 +383,12 @@ footer{padding:20px max(5vw,16px) 40px;background:var(--deep);color:#9ea7bc;font
   <div class="in">
     <div class="shead">
       <h2>Publications</h2>
-      <p>One published in IEEE Xplore, two accepted and presented, one under review.</p>
+      <p>Two published in IEEE Xplore, one accepted and presented, one under review.</p>
     </div>
     <ol class="pubs">
       <li><span class="yr">2027</span><div><p class="pt">A Multi-Ratio Switched-Capacitor DC–DC Converter with Load-Adaptive Simplified PFM for Ultra-Low-Power Edge Applications</p><p class="pv">IEEE ICEEICT 2027 · 3rd of 6 authors <span class="pill st">Under review</span></p></div></li>
       <li><span class="yr">2026</span><div><p class="pt">Design and Analysis of a Dynamic Bulk-Biased Dickson Charge Pump for On-Chip High Voltage Generation in CMOS 55nm</p><p class="pv">IEEE OMLET 2026, Nairobi, Kenya · 2nd of 2 authors <span class="pill st ok">Accepted · presented</span></p></div></li>
-      <li><span class="yr">2026</span><div><p class="pt">A Low-Noise, Power-Efficient Class-AB Amplifier in 55-nm CMOS Technology</p><p class="pv">IEEE MARSCON 2026, AUST, Dhaka · 1st of 6 authors <span class="pill st ok">Accepted · presented</span></p></div></li>
+      <li><span class="yr">2026</span><div><p class="pt">A Low-Noise, Power-Efficient Class-AB Amplifier in 55-nm CMOS Technology</p><p class="pv">IEEE MARSCON 2026, AUST, Dhaka · 1st of 6 authors · <a href="https://doi.org/10.1109/MARSCON68779.2026.11823864">doi:10.1109/MARSCON68779.2026.11823864</a> <span class="pill st ok">Published</span></p></div></li>
       <li><span class="yr">2025</span><div><p class="pt">An Energy-Efficient StrongARM Latch Comparator with Preamplifier for High-Resolution 12-Bit SAR ADC Applications</p><p class="pv">IEEE PEEIACON 2025, Dhaka · 3rd of 6 authors · <a href="https://doi.org/10.1109/PEEIACON69360.2025.11750847">doi:10.1109/PEEIACON69360.2025.11750847</a> <span class="pill st ok">Published</span></p></div></li>
     </ol>
   </div>
@@ -510,60 +505,6 @@ footer{padding:20px max(5vw,16px) 40px;background:var(--deep);color:#9ea7bc;font
     applyTheme(b.dataset.t);
     try { localStorage.setItem('aj-theme', b.dataset.t); } catch (e) {}
   }));
-  const sc = document.getElementById('sc');
-  if (sc) {
-    const NS = 'http://www.w3.org/2000/svg';
-    const mk = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
-    const defs = mk('defs', {});
-    const lg = mk('linearGradient', { id: 'sheenG', x1: '0', x2: '1', y1: '0', y2: '0' });
-    [['0', '#8b7cf6'], ['0.5', '#34d3b4'], ['1', '#f59e6b']].forEach(([o, c]) => lg.appendChild(mk('stop', { offset: o, 'stop-color': c })));
-    defs.appendChild(lg); sc.appendChild(defs);
-    const grid = mk('g', {}), clk = mk('path', { fill: 'none', stroke: 'var(--muted)', 'stroke-width': 1.3, opacity: .8 });
-    const stair = mk('path', { fill: 'none', stroke: 'var(--acc)', 'stroke-width': 2.2, 'stroke-linejoin': 'miter' });
-    const wave = mk('path', { fill: 'none', stroke: 'url(#sheenG)', 'stroke-width': 2.4, 'stroke-linecap': 'round' });
-    const dots = mk('g', {});
-    [grid, clk, stair, wave, dots].forEach(n => sc.appendChild(n));
-    let W = 0, H = 0, S = 28, P = 420;
-    const LV = 16;
-    const v = x => 0.5 + 0.36 * Math.sin(2 * Math.PI * x / P) + 0.07 * Math.sin(2 * Math.PI * x / (P / 3.2) + 1.3);
-    const layout = () => {
-      W = sc.clientWidth; H = sc.clientHeight;
-      S = W < 520 ? 22 : 28; P = Math.max(260, Math.min(460, W / 2.4));
-      grid.innerHTML = '';
-      for (let i = 1; i < 4; i++) grid.appendChild(mk('line', { x1: 0, x2: W, y1: (H * 0.72) * i / 4, y2: (H * 0.72) * i / 4, stroke: 'var(--rule)', 'stroke-width': 1 }));
-    };
-    const frame = off => {
-      if (!W) return;
-      const top = 8, ah = H * 0.72 - 14, y = t => top + (1 - t) * ah;
-      let d = '';
-      for (let x = 0; x <= W; x += 4) d += (x ? 'L' : 'M') + x + ' ' + y(v(x + off)).toFixed(1);
-      wave.setAttribute('d', d);
-      const sh = off % S, cy0 = H - 6, cy1 = H * 0.78;
-      let sd = '', cd = '', dd = '';
-      for (let i = -1; i * S - sh <= W + S; i++) {
-        const xi = i * S - sh, val = v(xi + off);
-        const q = Math.min(LV - 1, Math.floor(val * LV)) / (LV - 1);
-        sd += (sd ? 'L' : 'M') + xi.toFixed(1) + ' ' + y(q).toFixed(1) + 'L' + (xi + S).toFixed(1) + ' ' + y(q).toFixed(1);
-        cd += (cd ? 'L' : 'M') + xi.toFixed(1) + ' ' + cy0 + 'L' + xi.toFixed(1) + ' ' + cy1 + 'L' + (xi + S / 2).toFixed(1) + ' ' + cy1 + 'L' + (xi + S / 2).toFixed(1) + ' ' + cy0 + 'L' + (xi + S).toFixed(1) + ' ' + cy0;
-        dd += '<circle cx="' + xi.toFixed(1) + '" cy="' + y(val).toFixed(1) + '" r="2.6" fill="var(--ink)"/>';
-      }
-      stair.setAttribute('d', sd); clk.setAttribute('d', cd); dots.innerHTML = dd;
-    };
-    const scopeRO = new ResizeObserver(() => { layout(); frame(0); });
-    scopeRO.observe(sc);
-    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!still) {
-      let t0 = null, last = 0, live = true;
-      const vis = new IntersectionObserver(es => { live = es[0].isIntersecting; });
-      vis.observe(sc);
-      const tick = ts => {
-        if (t0 === null) t0 = ts;
-        if (live && ts - last > 33) { frame((ts - t0) * 0.045); last = ts; }
-        requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }
-  }
   const bar = document.querySelector('.bar');
   const onScroll = () => bar.classList.toggle('lift', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true });
